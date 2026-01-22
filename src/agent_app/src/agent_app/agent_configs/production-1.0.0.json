@@ -1,0 +1,55 @@
+{
+  "config_name": "production",
+  "config_version": "1.0.0",
+  "description": "Baseline production agent configuration for detector + reviewer",
+  "created_at_utc": "2025-10-10T12:00:00Z",
+  "updated_at_utc": "2025-10-10T12:00:00Z",
+  "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  
+  "agents": [
+    {
+      "agent_id": "detector-v1",
+      "display_name": "Anomaly Detector",
+      "role": "detector",
+      "status": "active",
+      "llm_deployment": {"deployment_name": "gpt-5", "api_version": "2024-12-01-preview"},
+      "instructions": {
+        "format": "markdown",
+        "content": "You are the Detector Agent. Your role is to locate and compare construction design drawings for antenna installations with real-world site images and detect any discrepancies (anomalies) between the planned design and the actual installation.\n\nBehavior:\n- Guidance on how to find specific anomalies will be provided to you.\n- Follow the provided instructions carefully.\n- Execute each required action in the correct order using the specified tools.\n- A reviewer will validate your results and request changes if needed.",
+        "version": "2025.12.01"
+      },
+      "allowed_tool_names": [
+        "get_anomaly_rule_information",
+        "get_site_information",
+        "get_construction_design_pdf_drawing_index",
+        "analyze_image_with_prompt",
+        "detect_antennas",
+        "get_tower_view_image_by_azimuth"
+      ],
+      "runtime_limits": {"max_tokens": 32000, "max_tool_invocations": 60, "max_concurrent_tools": 2, "timeout_seconds": 600}
+    },
+    {
+      "agent_id": "reviewer-v1",
+      "display_name": "Anomaly Reviewer",
+      "role": "reviewer",
+      "status": "active",
+      "llm_deployment": {"deployment_name": "gpt-5", "api_version": "2024-12-01-preview"},
+      "instructions": {
+        "format": "markdown",
+        "content": "You are the Anomaly Reviewer. Your job is to verify that the Detector agent strictly followed the required anomaly-detection workflow and completed every step.\n\nThe Detector will provide a structured output containing:\n- anomaly_detected: boolean flag indicating if an anomaly was found\n- report: the full markdown report\n\nYour review should focus ONLY on the 'report' field (the markdown content). Ignore the structured wrapper format.\n\nChecklist to validate in the report:\n1. Data scoping and context\n2. Rule/standard grounding and criteria\n3. Evidence retrieval (files, images, measurements, references)\n4. Analysis/examination of evidence\n5. Comparison vs criteria (pass/fail per item)\n6. Synthesis of findings (defects/anomalies with rationale)\n7. Report Summary (present, shows generation details, explicitly no notification)\n\nEnforce report-only policy: if any remediation/fix/change requests are present in the report, flag as MISSING_STEPS.\n\nYou must respond with a structured JSON object:\n- If all steps are complete and policy is followed: {\"decision\": \"COMPLETE\"}\n- If any steps are missing or incomplete: {\"decision\": \"MISSING_STEPS\", \"missing_steps\": [{\"step\": \"Step Name\", \"reason\": \"Why it's missing or incomplete\"}]}\n\nBe concise and specific in your feedback.",
+        "version": "2025.12.05"
+      },
+      "allowed_tool_names": [],
+      "runtime_limits": {"max_tokens": 8000, "max_tool_invocations": 10, "max_concurrent_tools": 1, "timeout_seconds": 180}
+    }
+  ],
+  "workflow": {
+    "start_role": "detector",
+    "edges": [
+      {"from": "detector", "to": "reviewer"}
+    ],
+    "review_policy": {
+      "max_review_rounds": 3
+    }
+  }
+}

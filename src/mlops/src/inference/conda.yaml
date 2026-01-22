@@ -1,0 +1,30 @@
+name: automl_inference_env
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9
+  - pip=24.0
+  - pip:
+    # Azure ML inference server
+    - azureml-inference-server-http>=1.5.0
+    
+    # MLflow for model loading
+    - mlflow
+    - mlflow-skinny
+    
+    # Azure ML AutoML dependencies
+    - azureml-automl-dnn-vision>=1.60.0
+    - azureml-automl-core>=1.60.0
+    
+    # PyTorch (for AutoML vision models)
+    - torch
+    - torchvision
+    
+    # Image processing
+    - pillow
+    
+    # Utilities - use specific versions with wheels available
+    - numpy
+    - scipy
+    - requests

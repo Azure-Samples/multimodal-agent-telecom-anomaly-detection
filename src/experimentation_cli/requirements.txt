@@ -1,0 +1,19 @@
+# Experimentation CLI - Production dependencies
+click>=8.1,<9.0
+pydantic>=2.7,<3.0
+pyyaml>=6.0,<7.0
+python-dotenv>=1.0,<2.0
+azure-ai-projects>=1.0.0
+azure-identity==1.25.1
+azure-ai-evaluation==1.12.0
+azure-storage-blob>=12.19,<13.0
+nltk>=3.8,<4.0
+
+# Progress bar for local runner
+tqdm>=4.66,<5.0
+
+# HTTP client for endpoint executor
+aiohttp>=3.9,<4.0
+requests>=2.31,<3.0
+
+# Future dependencies (evaluation orchestration, YAML parsing, etc.) will be appended here.

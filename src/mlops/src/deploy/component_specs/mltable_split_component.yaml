@@ -1,0 +1,57 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+type: command
+name: mltable_split
+display_name: Split MLTable into Train/Test/Validation
+description: Splits MLTable with JSONL annotations into train, test, and validation sets
+version: 1.0.0
+
+inputs:
+  input_mltable:
+    type: mltable
+    description: Input MLTable with JSONL annotations
+  train_ratio:
+    type: number
+    description: Training set ratio
+    default: 0.8
+  test_ratio:
+    type: number
+    description: Test set ratio
+    default: 0.2
+  create_validation:
+    type: boolean
+    description: Create validation set from training data
+    default: true
+  validation_ratio:
+    type: number
+    description: Validation ratio from training set
+    default: 0.1
+  random_seed:
+    type: integer
+    description: Random seed for reproducibility
+    default: 42
+
+outputs:
+  train_output:
+    type: mltable
+    description: Training MLTable
+  test_output:
+    type: mltable
+    description: Test MLTable
+  validation_output:
+    type: mltable
+    description: Validation MLTable
+
+code: ../component_steps/mltable_split_src
+environment: azureml://registries/azureml/environments/sklearn-1.5/versions/5
+
+command: >-
+  python main.py
+  --input-mltable ${{inputs.input_mltable}}
+  --train-ratio ${{inputs.train_ratio}}
+  --test-ratio ${{inputs.test_ratio}}
+  --create-validation ${{inputs.create_validation}}
+  --validation-ratio ${{inputs.validation_ratio}}
+  --random-seed ${{inputs.random_seed}}
+  --train-output ${{outputs.train_output}}
+  --test-output ${{outputs.test_output}}
+  --validation-output ${{outputs.validation_output}}

@@ -1,0 +1,18 @@
+# MCP App - Production dependencies
+
+azure-ai-inference>=1.0.0b9
+azure-functions>=1.24.0
+azure-storage-blob>=12.19.0,<13.0
+azure-identity>=1.25.1
+exifread>=3.0.0
+numpy>=1.24.0
+opencv-python>=4.8.0
+pillow>=12.0.0
+pydantic>=2.0.0,<3.0.0
+pymupdf>=1.26.0
+psycopg2-binary>=2.9.0
+PyYAML>=6.0.0
+
+# DNS and SSL for corporate network compatibility
+dnspython>=2.0.0
+certifi>=2.0.0

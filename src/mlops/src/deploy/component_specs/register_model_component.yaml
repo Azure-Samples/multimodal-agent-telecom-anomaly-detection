@@ -1,0 +1,39 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+type: command
+name: register_model
+display_name: Register Model to MLflow Registry
+version: 1.0.0
+description: Registers AutoML output model to MLflow Model Registry with metrics and metadata
+
+inputs:
+  model_input_path:
+    type: mlflow_model
+    description: Path to input model from AutoML training
+  model_base_name:
+    type: string
+    description: Base name for the registered model
+    default: "antenna-anomaly-detection-model"
+  build_source:
+    type: string
+    description: Build source identifier for tracking
+    default: "azure-ml-pipeline"
+  build_id:
+    type: string
+    description: Build ID for tracking
+    default: ""
+
+outputs:
+  model_metadata_path:
+    type: uri_folder
+    description: Output path for model metadata JSON
+
+code: ../component_steps/register_model_src
+environment: azureml://registries/azureml/environments/sklearn-1.5/versions/5
+
+command: >-
+  python main.py
+  --model-input-path ${{inputs.model_input_path}}
+  --model-base-name ${{inputs.model_base_name}}
+  --model-metadata-path ${{outputs.model_metadata_path}}
+  --build-source ${{inputs.build_source}}
+  --build-id ${{inputs.build_id}}

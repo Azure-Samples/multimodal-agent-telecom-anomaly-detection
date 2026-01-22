@@ -1,4 +1,4 @@
-# Contributing to [project-title]
+# Contributing to Multimodal Agent Telecom Anomaly Verification
 
 This project welcomes contributions and suggestions.  Most contributions require you to agree to a
 Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us
@@ -54,7 +54,7 @@ replace`[organization-name]` and `[repository-name]` in
 ### <a name="submit-pr"></a> Submitting a Pull Request (PR)
 Before you submit your Pull Request (PR) consider the following guidelines:
 
-* Search the repository's [pull requests](https://github.com/[organization-name]/[repository-name]/pulls) for an open or closed PR
+* Search the repository's [pull requests](https://github.com/azure-samples/multimodal-agent-telecom-anomaly-verification/pulls) for an open or closed PR
   that relates to your submission. You don't want to duplicate effort.
 
 * Make your changes in a new git fork:

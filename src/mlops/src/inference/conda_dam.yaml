@@ -1,0 +1,24 @@
+name: depth-anything-gpu-env
+channels:
+  - conda-forge
+  
+dependencies:
+  - python=3.10
+  - pip
+  
+  - pip:
+    # PyTorch with CUDA (pip version doesn't have the Intel JIT issue)
+    - torch==2.0.1
+    - torchvision==0.15.2
+    
+    # Azure ML inference server
+    - azureml-inference-server-http
+    - azureml-defaults
+    
+    # Depth Anything V2 dependencies (package included locally in deployment)
+    - opencv-python-headless
+    - matplotlib
+    - pillow
+    - numpy==1.24.3  # Compatible with PyTorch 2.0.1
+    - requests
+    - timm

@@ -1,0 +1,58 @@
+###
+# ADS Anomaly Detection API - HTTP Tests
+#
+# This file contains REST Client tests for all API endpoints.
+# Install the "REST Client" extension in VS Code to use these tests.
+#
+# Usage:
+#   1. Click "Send Request" above any ### separator
+#   2. Switch environments by changing @baseUrl variable
+#   3. View response in new tab
+###
+
+### Variables
+# Local Development
+@baseUrl = http://localhost:7071
+#@baseUrl = http://localhost:7071
+@contentType = application/json
+
+### run the below command in terminal to get the function key for local testing and replace the value of 'x-functions-key' header
+az keyvault secret show --vault-name <your-keyvault-name> --name AGENTFUNCTION-KEY -
+-query value -o tsv
+
+# Azure Production (uncomment and update with your Azure URL)
+# @baseUrl = https://your-function-app.azurewebsites.net
+# @contentType = application/json
+
+###############################################################################
+# Health Endpoint
+###############################################################################
+
+### Health Check - Local
+# Expected: 200 OK with {"status": "healthy"}
+GET {{baseUrl}}/api/health
+Content-Type: {{contentType}}
+
+###############################################################################
+# Readiness Endpoint
+###############################################################################
+
+### Readiness Check - Local
+# Expected: 200 OK with {"status": "ready", ...}
+GET {{baseUrl}}/api/readiness
+Content-Type: {{contentType}}
+
+###############################################################################
+# Anomaly Detection Endpoint
+###############################################################################
+
+### Anomaly Detection - Valid Request (Site A)
+# Expected: 200 OK with anomaly detection results
+POST {{baseUrl}}/api/anomaly
+Content-Type: {{contentType}}
+x-functions-key: xxx==
+
+{
+  "site_id": "SITE001",
+  "anomaly_id": "ANOM1"
+}

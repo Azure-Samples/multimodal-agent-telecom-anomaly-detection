@@ -1,0 +1,29 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+type: command
+name: tag_best_model
+display_name: Tag Best Model
+version: 1.0.0
+description: Compare new model with existing best model and update best_model tags
+
+inputs:
+  model_metadata_path:
+    type: uri_folder
+    description: Path to new model metadata from registration step
+  model_base_name:
+    type: string
+    description: Base name of the registered model
+    default: "antenna-anomaly-detection-model"
+
+outputs:
+  best_model_metadata_path:
+    type: uri_folder
+    description: Output path for best model metadata
+
+code: ../component_steps/tag_src
+environment: azureml://registries/azureml/environments/sklearn-1.5/versions/5
+
+command: >-
+  python main.py
+  --model-metadata-path ${{inputs.model_metadata_path}}
+  --model-base-name ${{inputs.model_base_name}}
+  --best-model-metadata-path ${{outputs.best_model_metadata_path}}

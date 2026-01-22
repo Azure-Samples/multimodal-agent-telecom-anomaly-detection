@@ -1,0 +1,40 @@
+# LLM Configuration
+# This file defines default and model-specific parameters for LLM requests.
+
+models:
+  # GPT-5 standard model (reasoning model)
+  gpt-5:
+    model: "gpt-5"
+    # model_extras:
+    #   max_completion_tokens: 8192
+    #   reasoning_effort: "high"  # Options: "low", "medium", "high"
+
+  # Mistral model
+  mistral-medium-2505:
+    model: "mistral-medium-2505"
+    max_tokens: 8192
+    temperature: 0.0
+    top_p: 1.0
+
+  # LLama
+  Llama-4-Maverick-17B-128E-Instruct-FP8:
+    model: "Llama-4-Maverick-17B-128E-Instruct-FP8"
+    max_tokens: 8192
+    temperature: 0.0
+    top_p: 1.0
+    presence_penalty: 0.0
+    frequency_penalty: 0.0
+
+  # GPT-4o
+  gpt-4o:
+    model: "gpt-4o"
+    max_tokens: 8192
+    temperature: 0.0
+    top_p: 1.0
+    presence_penalty: 0.0
+    frequency_penalty: 0.0
+
+  gpt-5.1:
+    model: "gpt-5.1"
+    # max_tokens: 16384
+    temperature: 0.0

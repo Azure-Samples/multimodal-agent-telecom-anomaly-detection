@@ -1,0 +1,19 @@
+# Azure ML SDK v2 dependencies for training pipeline deployment
+# Updated: November 2025
+
+# Azure ML SDK v2 (core library for pipeline orchestration, AutoML)
+azure-ai-ml>=1.30.0
+
+# Azure authentication
+azure-identity>=1.25.0
+
+# Azure ML SDK v1 (needed for azureml.core.Run in components)
+azureml-core>=1.60.0
+
+# Configuration management (YAML parsing)
+pyyaml>=6.0.3
+
+# ML tracking and model registry
+mlflow>=3.5.1
+
+azure-mgmt-monitor>=7.0.0

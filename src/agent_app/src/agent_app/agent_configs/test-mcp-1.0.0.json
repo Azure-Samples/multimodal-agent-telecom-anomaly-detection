@@ -1,0 +1,73 @@
+{
+  "config_name": "test-mcp",
+  "config_version": "1.0.0",
+  "description": "Test configuration for MCP server integration",
+  "created_at_utc": "2025-10-27T12:00:00Z",
+  "updated_at_utc": "2025-10-27T12:00:00Z",
+  "checksum": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  
+  "agents": [
+    {
+      "agent_id": "detector-mcp-v1",
+      "display_name": "MCP Test Detector",
+      "role": "detector",
+      "status": "active",
+      "llm_deployment": {
+        "deployment_name": "gpt-5",
+        "api_version": "2024-12-01-preview"
+      },
+      "instructions": {
+        "format": "text",
+        "content": "You are a test agent that demonstrates MCP tool integration. Use the hello_mcp tool to greet users and the log_snippet tool to save important code snippets. When analyzing anomalies, greet the user first, then log a snippet of your findings.",
+        "version": "1.0"
+      },
+      "allowed_tool_names": [
+        "hello_mcp",
+        "log_snippet"
+      ],
+      "runtime_limits": {
+        "max_tokens": 4000,
+        "max_tool_invocations": 10,
+        "max_concurrent_tools": 2,
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "agent_id": "reviewer-mcp-v1",
+      "display_name": "MCP Test Reviewer",
+      "role": "reviewer",
+      "status": "active",
+      "llm_deployment": {
+        "deployment_name": "gpt-5",
+        "api_version": "2024-12-01-preview"
+      },
+      "instructions": {
+        "format": "text",
+        "content": "You are a reviewer agent that validates the detector's work. Use hello_mcp to greet and log_snippet to document your review findings.",
+        "version": "1.0"
+      },
+      "allowed_tool_names": [
+        "hello_mcp",
+        "log_snippet"
+      ],
+      "runtime_limits": {
+        "max_tokens": 2000,
+        "max_tool_invocations": 5,
+        "max_concurrent_tools": 1,
+        "timeout_seconds": 60
+      }
+    }
+  ],
+  "workflow": {
+    "start_role": "detector",
+    "edges": [
+      {
+        "from": "detector",
+        "to": "reviewer"
+      }
+    ],
+    "review_policy": {
+      "max_review_rounds": 2
+    }
+  }
+}

@@ -1,0 +1,189 @@
+version: '3'
+
+env:
+  PYTHON:
+    sh: |
+      if [ -f .venv/Scripts/python.exe ]; then
+        echo ".venv/Scripts/python.exe"
+      elif [ -f .venv/bin/python ]; then
+        echo ".venv/bin/python"
+      else
+        echo "python"
+      fi
+
+vars:
+  CACHE_DIRS: .pytest_cache .mypy_cache .ruff_cache
+
+tasks:
+  # --------------------------------------------------
+  # Environment & Dependencies
+  # --------------------------------------------------
+  env:create:
+    desc: Create virtual environment if it doesn't exist
+    status:
+      - test -d .venv
+    cmds:
+      - "{{.PYTHON}} -m venv .venv"
+      - echo "Virtual environment created at .venv"
+      - echo "Activate it with:"
+      - 'echo "  PowerShell: .\.venv\Scripts\Activate.ps1"'
+      - 'echo "  Bash: source .venv/bin/activate or source ./.venv/Scripts/activate"'
+
+  env:info:
+    desc: Show Python environment info
+    cmds:
+      - "{{.PYTHON}} --version"
+      - "{{.PYTHON}} -m pip --version"
+
+  deps:install:
+    desc: Install project dependencies via pip
+    cmds:
+      - "{{.PYTHON}} -m pip install -r requirements-dev.txt"
+      - "{{.PYTHON}} -m pip install -r src/agent_app/requirements.txt"
+      - "{{.PYTHON}} -m pip install -r src/mcp_app/requirements.txt"
+      - "{{.PYTHON}} -m pip install -r src/experimentation_cli/requirements.txt"
+      - "{{.PYTHON}} -m pip install -r src/mlops/requirements.txt"
+
+  deps:install:component:
+    desc: Install dependencies for a specific component (usage - task deps:install:component COMPONENT=agent_app)
+    cmds:
+      - "{{.PYTHON}} -m pip install -r src/{{.COMPONENT}}/requirements.txt"
+
+  deps:freeze:
+    desc: Generate current installed packages list
+    cmds:
+      - "{{.PYTHON}} -m pip freeze > requirements-freeze.txt"
+
+  # --------------------------------------------------
+  # Testing
+  # --------------------------------------------------
+  test:quick:
+    desc: Run quick test suite (-q)
+    cmds:
+      - "{{.PYTHON}} -m pytest -q"
+
+  test:verbose:
+    desc: Run tests with detailed reporting (-ra)
+    cmds:
+      - "{{.PYTHON}} -m pytest -ra"
+
+  test:all:
+    desc: Alias to run verbose test suite
+    cmds:
+      - task: test:verbose
+
+  # --------------------------------------------------
+  # Linting
+  # --------------------------------------------------
+  lint:python:
+    desc: Lint Python sources with flake8
+    cmds:
+      - "{{.PYTHON}} -m flake8"
+
+  lint:docs:
+    desc: Lint all Markdown files
+    sources:
+      - "**/*.md"
+      - .pymarkdown.json
+    cmds:
+      - "{{.PYTHON}} -m pymarkdown --config .pymarkdown.json scan -r -e '**/.venv/**' README.md .github documentation experiments src"
+
+  lint:spell:
+    desc: Check spelling in markdown files using cspell
+    sources:
+      - "**/*.md"
+      - .cspell.json
+    cmds:
+      - npx cspell "**/*.md" --no-progress
+
+  lint:all:
+    desc: Run all lint tasks (python + markdown)
+    deps: [lint:python, lint:docs]
+
+  # --------------------------------------------------
+  # Documentation
+  # --------------------------------------------------
+  docs:list:
+    desc: List all discovered Markdown files (recursive)
+    cmds:
+      - "{{.PYTHON}} -c \"import pathlib; [print(p) for p in pathlib.Path().rglob('*.md')]\""
+
+  docs:fix:
+    desc: Auto-fix Markdown issues (non-zero exit allowed) then lint
+    ignore_error: true
+    cmds:
+      - "{{.PYTHON}} -m pymarkdown --config .pymarkdown.json fix -r README.md .github documentation experiments src -e '**/.venv/**'"
+      - task: lint:docs
+
+  lint:docs:force:
+    desc: Force re-run of markdown lint ignoring task caching (no sources list)
+    cmds:
+      - "echo '[lint:docs:force] Forcing full scan (ignoring cached sources).'"
+      - "{{.PYTHON}} -m pymarkdown --config .pymarkdown.json scan -r -e '**/.venv/**' README.md .github documentation experiments src"
+
+  docs:verify:
+    desc: List markdown files, then lint
+    cmds:
+      - task: docs:list
+      - task: lint:docs
+
+  # --------------------------------------------------
+  # Azure Functions
+  # --------------------------------------------------
+  func:agent_app:run:
+    desc: Run Azure Functions agent_app locally
+    dir: src/agent_app/src
+    cmds:
+      - func host start -p 7071
+
+  func:agent_app:test:
+    desc: Test agent_app endpoints (requires func:agent_app:run to be running)
+    cmds:
+      - echo "Testing readiness endpoint..."
+      - curl -s http://localhost:7071/api/readiness | "{{.PYTHON}}" -m json.tool
+      - echo ""
+      - echo "Testing health endpoint..."
+      - curl -s http://localhost:7071/api/health | "{{.PYTHON}}" -m json.tool
+
+  # --------------------------------------------------
+  # Development Servers
+  # --------------------------------------------------
+  func:mcp_app:run:
+    desc: Start the MCP Azure Functions app locally
+    dir: src/mcp_app/src
+    cmds:
+      - func host start -p 7070
+
+  # --------------------------------------------------
+  # Maintenance
+  # --------------------------------------------------
+  project:clean:
+    desc: Remove Python caches and build artifacts
+    cmds:
+      - "echo Cleaning caches: {{.CACHE_DIRS}}"
+      - "for d in {{.CACHE_DIRS}}; do [ -d \"$d\" ] && rm -rf \"$d\" || true; done"
+      - "find . -type d -name __pycache__ -prune -exec rm -rf {} +"
+      - "find . -type f -name '*.pyc' -delete"
+
+  project:init:
+    desc: Bootstrap project (create venv, install deps, quick tests)
+    cmds:
+      - task: env:create
+      - task: deps:install
+      - task: test:quick
+
+  build:reinstall:
+    desc: Clean then reinstall dependencies
+    cmds:
+      - task: project:clean
+      - task: deps:install
+
+  # --------------------------------------------------
+  # Meta
+  # --------------------------------------------------
+  all:check:
+    desc: Run lint:all and test:quick
+    cmds:
+      - task: lint:all
+      - task: test:quick
+

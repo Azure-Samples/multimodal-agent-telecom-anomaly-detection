@@ -1,0 +1,1 @@
+"""Register data asset component."""
