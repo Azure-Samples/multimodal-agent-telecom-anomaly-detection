@@ -11,6 +11,29 @@ This project provides the following features:
 - **Execution Trace Capture**: Full conversation history, token usage, and timing metrics for every agent interaction
 - **Evaluation Framework**: Pydantic-based data models enabling systematic evaluation and analysis of agent performance
 
+## System Architecture
+
+Cell tower installations require verification that field conditions match engineering specifications. This platform automates that comparison by analyzing construction drawings (CDs) alongside drone and field imagery to detect anomalies - the current implementation is scoped to detecting discrepancies in antenna count and dimensions, but can be extended to other use cases.
+
+The system uses AI agents built on Microsoft's Agent Framework to coordinate multi-step analysis workflows. Each agent can invoke specialized tools exposed through an MCP (Model Context Protocol) server running on Azure Functions. These tools handle tasks like retrieving site metadata, fetching equipment inventories from construction documents, selecting the best camera view for a given azimuth, and running vision models to extract component information from images.
+
+The architecture spans three layers:
+
+- **Multi-Agent System** — Agent orchestration via Azure AI Foundry, MCP tool server on Azure Functions, and ingestion skills that parse documents and extract spatial metadata from images
+- **Azure Machine Learning** — Training pipelines for object detection models, experiment tracking, and model deployment for vision capabilities
+- **Evaluation Framework** — Benchmarking harness that runs agents against labeled datasets, captures execution traces, and computes accuracy metrics
+
+![ADS architecture and core components and flows](documentation/design/assets/architecture-new.drawio.png)
+
+## Resources
+
+| Resource                                                                    | Description                                               |
+| --------------------------------------------------------------------------- | --------------------------------------------------------- |
+| [System Architecture](./documentation/design/architecture.md)               | Multi-agent design, component interactions, data flow     |
+| [Experimentation Framework](./documentation/design/experimentation-framework-design.md) | CLI-based evaluation pipeline design                      |
+| [API Reference](./documentation/api/README.md)                              | HTTP endpoints and request/response contracts             |
+| [Architecture Decisions](./documentation/adr/README.md)                     | ADRs documenting key technical choices                    |
+
 ## Getting Started
 
 ### Prerequisites
@@ -318,12 +341,3 @@ task test:verbose
 - Use `task lint:markdown` to enforce doc style (see `.pymarkdown.json`).
 - Use `task docs:fix` before large documentation commits to auto-correct spacing/formatting.
 - Run `python -m pip freeze > requirements-freeze.txt` to capture exact versions.
-
-## Resources
-
-| Resource | Description |
-|----------|-------------|
-| [System Architecture](./documentation/design/architecture.md) | Multi-agent design, component interactions, data flow |
-| [Experimentation Framework](./documentation/design/experimentation-framework-design.md) | CLI-based evaluation pipeline design |
-| [API Reference](./documentation/api/README.md) | HTTP endpoints and request/response contracts |
-| [Architecture Decisions](./documentation/adr/README.md) | ADRs documenting key technical choices |
