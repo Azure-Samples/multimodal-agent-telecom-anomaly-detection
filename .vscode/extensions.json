@@ -1,0 +1,13 @@
+{
+    "recommendations": [
+        "ms-python.python",
+        "bierner.markdown-mermaid",
+        "yzhang.markdown-all-in-one",
+        "humao.rest-client",
+        "hediet.vscode-drawio",
+        "janisdd.vscode-edit-csv",
+        "ms-azuretools.vscode-azurefunctions",
+        "mongodb.mongodb-vscode",
+        "ms-python.flake8"
+    ]
+}

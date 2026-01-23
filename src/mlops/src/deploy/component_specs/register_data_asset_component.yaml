@@ -1,0 +1,33 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+type: command
+name: register_data_asset
+display_name: Register MLTable as Data Asset
+description: Registers MLTable as a versioned data asset in Azure ML workspace
+version: 1.0.0
+
+inputs:
+  input_data:
+    type: mltable
+    description: MLTable to register as data asset
+  dataset_name:
+    type: string
+    description: Name for the registered dataset
+  dataset_description:
+    type: string
+    description: Description for the dataset
+    default: ""
+
+outputs:
+  output_data:
+    type: mltable
+    description: Copy of input data for pipeline flow
+
+code: ../component_steps/register_data_asset_src
+environment: azureml://registries/azureml/environments/sklearn-1.5/versions/5
+
+command: >-
+  python main.py
+  --input-data ${{inputs.input_data}}
+  --dataset-name ${{inputs.dataset_name}}
+  --dataset-description "${{inputs.dataset_description}}"
+  --output-data ${{outputs.output_data}}

@@ -1,0 +1,28 @@
+# Azure ML Training Pipeline Configuration
+# Only includes configuration values actually used by training_pipeline.py
+
+# Azure ML Workspace Configuration
+workspace:
+  subscription_id: "<your-subscription-id>"
+  resource_group: "<your-resource-group>"
+  workspace_name: "<your-workspace-name>"
+
+# Train/Test Split Configuration
+data_split:
+  train_ratio: 0.8
+  test_ratio: 0.2
+  create_validation: true
+  validation_ratio: 0.1  # 10% of train becomes validation
+  random_seed: 42
+
+# Azure AutoML Configuration
+automl:
+  primary_metric: "mean_average_precision"
+  compute_target: "<your-gpu-cluster>"  # Fallback if not specified via CLI
+  max_concurrent_trials: 4  # Must match GPU cluster node count
+  max_trials: 8
+
+# Pipeline Compute Configuration
+compute:
+  training_compute: "<your-gpu-cluster>"  # GPU for training
+  cpu_compute: "<your-cpu-cluster>"  # CPU for data processing steps

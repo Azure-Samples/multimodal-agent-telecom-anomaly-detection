@@ -1,0 +1,47 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+
+    "AZURE_OPENAI_ENDPOINT": "<your-azure-openai-endpoint>",
+    "AZURE_OPENAI_DEPLOYMENT": "gpt-5",
+    "AZURE_OPENAI_API_VERSION": "2024-12-01-preview",
+
+    "USE_DEFAULT_CREDENTIAL": "true",
+
+    "DOCUMENT_STORAGE_LOCATION": "LOCAL",
+    "AGENT_CONFIG_DIR": "./agent_configs",
+
+    "LOG_LEVEL": "INFO",
+    "USE_JSON_LOGGING": "true",
+
+    "APPLICATIONINSIGHTS_CONNECTION_STRING": "InstrumentationKey=<your-instrumentation-key>;IngestionEndpoint=https://<region>.in.applicationinsights.azure.com/;LiveEndpoint=https://<region>.livediagnostics.monitor.azure.com/",
+    "ENABLE_SENSITIVE_DATA": "false",
+    "PYTHON_APPLICATIONINSIGHTS_ENABLE_TELEMETRY": "true",
+
+    "DEFAULT_CONFIG_NAME": "production",
+    "DEFAULT_CONFIG_VERSION": "1.0.0",
+
+    "MCP_SERVER_URL": "http://localhost:7070/runtime/webhooks/mcp",
+    "MCP_SERVER_TIMEOUT": "30",
+    "MCP_SERVER_MAX_RETRIES": "3",
+    "MCP_SERVER_API_KEY": "your-mcp-server-api-key-here",
+    "FILE_STORAGE_TYPE": "local",
+    "AZURE_STORAGE_ACCOUNT_NAME": "<your-storage-account>",
+    "AZURE_STORAGE_CONTAINER_NAME": "<your-container>"
+  },
+  "_comment": {
+    "APPLICATIONINSIGHTS_CONNECTION_STRING": "Get this from Azure Portal > Application Insights > Properties > Connection String. Include full string with InstrumentationKey, IngestionEndpoint, LiveEndpoint, and ApplicationId",
+    "ENABLE_SENSITIVE_DATA": "Set to 'true' to include sensitive data (prompts, responses, function arguments) in telemetry spans. Only enable in development/testing environments",
+    "PYTHON_APPLICATIONINSIGHTS_ENABLE_TELEMETRY": "REQUIRED in production: Set to 'true' to prevent duplicate host-level logging when using OpenTelemetry with Azure Functions. Tells host to defer telemetry to worker process",
+    "LOG_LEVEL": "Options: DEBUG, INFO, WARNING, ERROR, CRITICAL",
+    "USE_JSON_LOGGING": "Set to 'false' for plain text logs (structured JSON recommended for production)",
+    "MCP_SERVER_URL": "Point to your MCP server endpoint",
+    "DEFAULT_CONFIG_NAME": "Default agent configuration to load on startup",
+    "DEFAULT_CONFIG_VERSION": "Version of the default configuration",
+    "FILE_STORAGE_TYPE": "Set to 'local' to write under src/agent_app/src/data; set to 'blob' to use Azure Blob Storage",
+    "AZURE_STORAGE_ACCOUNT_NAME": "Required when FILE_STORAGE_TYPE=blob; the Azure Storage account name",
+    "AZURE_STORAGE_CONTAINER_NAME": "Required when FILE_STORAGE_TYPE=blob; the blob container name",
+  }
+}

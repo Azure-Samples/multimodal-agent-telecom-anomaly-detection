@@ -1,0 +1,12 @@
+{
+  "construction_design_filename": "SITE002.pdf",
+  "images_folder": "images",
+  "drone_image_folders": {
+    "postconstruction": {
+      "center_in": {
+        "folder": "Center In",
+        "explanation": "Interior views of the tower center and internal equipment"
+      }
+    }
+  }
+}

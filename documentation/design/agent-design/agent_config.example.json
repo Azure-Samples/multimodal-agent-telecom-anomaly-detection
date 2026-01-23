@@ -1,0 +1,56 @@
+{
+  "config_name": "production",
+  "config_version": "1.0.0",
+  "description": "Baseline production agent configuration for detector + reviewer",
+  "created_at_utc": "2025-10-10T12:00:00Z",
+  "updated_at_utc": "2025-10-10T12:00:00Z",
+  "checksum": "sha256:REPLACEME",
+  
+  "agents": [
+    {
+      "agent_id": "detector-v1",
+      "display_name": "Anomaly Detector",
+      "role": "detector",
+      "status": "active",
+      "llm_deployment": {"deployment_name": "gpt-5-vision-prod", "api_version": "2025-09-01-preview"},
+      "instructions": {
+        "format": "markdown",
+        "content": "Perform anomaly detection with report-only policy...",
+        "version": "2025.10.10"
+      },
+      "allowed_tool_names": [
+        "get_anomaly_rule_information",
+        "get_site_information",
+        "get_construction_design_pdf_drawing_index",
+        "get_pdf_page_in_image_format",
+        "analyze_image_with_prompt",
+        "analyze_multiple_images_with_prompt",
+        "get_tower_view_image_by_azimuth"
+      ],
+      "runtime_limits": {"max_tokens": 32000, "max_tool_invocations": 60, "max_concurrent_tools": 2, "timeout_seconds": 600}
+    },
+    {
+      "agent_id": "reviewer-v1",
+      "display_name": "Anomaly Reviewer",
+      "role": "reviewer",
+      "status": "active",
+      "llm_deployment": {"deployment_name": "gpt-5-text-review", "api_version": "2025-09-01-preview"},
+      "instructions": {
+        "format": "markdown",
+        "content": "Verify detector completed all workflow steps and adhered to report-only policy...",
+        "version": "2025.10.10"
+      },
+      "allowed_tool_names": [],
+      "runtime_limits": {"max_tokens": 8000, "max_tool_invocations": 10, "max_concurrent_tools": 1, "timeout_seconds": 180}
+    }
+  ],
+  "workflow": {
+    "start_role": "detector",
+    "edges": [
+      {"from": "detector", "to": "reviewer"}
+    ],
+    "review_policy": {
+      "max_review_rounds": 3
+    }
+  }
+}

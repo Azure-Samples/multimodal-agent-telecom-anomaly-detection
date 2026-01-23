@@ -1,0 +1,241 @@
+### run the below command in terminal to get the function key for local testing and replace the value of 'x-functions-key' header
+az keyvault secret show --vault-name <your-keyvault-name> --name MCPFUNCTIONAPP-KEY 
+--query value -o tsv
+### Test the hello_mcp function
+# @name hello_mcp
+curl http://localhost:7070/runtime/webhooks/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "x-functions-key: xxx==" \
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "hello_mcp"
+    },
+    "id": 1
+  }'
+
+### Test the hello_mcp function
+# @name test_structured_output
+curl http://localhost:7070/runtime/webhooks/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "x-functions-key: xxxx==" \
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "test_structured_output"
+    },
+    "id": 1
+  }'
+
+### Test the log_snippet function
+# @name log_snippet
+curl http://localhost:7070/runtime/webhooks/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "x-functions-key: xxxx==" \
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "log_snippet",
+      "arguments": {
+        "snippetname": "test",
+        "snippet": "test_content"
+      }
+    },
+    "id": 2
+  }'
+
+### Test the get_site_information function
+# @name get_site_information
+curl http://localhost:7070/runtime/webhooks/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "x-functions-key: xxxx==" \
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "get_site_information",
+      "arguments": {
+        "site_id": "SITE001"
+      }
+    },
+    "id": 3
+  }'
+
+### Test the get_anomaly_rule_information function
+# @name get_anomaly_rule_information
+curl http://localhost:7070/runtime/webhooks/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "x-functions-key: xxxx==" \
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "get_anomaly_rule_information",
+      "arguments": {
+        "anomaly_id": "ANOM1"
+      }
+    },
+    "id": 4
+  }'
+
+
+### Test the get_construction_design_pdf_drawing_index function
+# @name get_construction_design_pdf_drawing_index
+# Variable usage for VS Code REST Client:
+@pdf_path = Sites/SITE001/SITE001.pdf
+
+curl http://localhost:7070/runtime/webhooks/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "x-functions-key: xxxx==" \
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "get_construction_design_pdf_drawing_index",
+      "arguments": {
+        "pdf_path": "{{pdf_path}}",
+        "site_id": "SITE001"
+      }
+    },
+    "id": 5
+  }'
+
+### Test the get_tower_view_image_by_azimuth function (MCP tool)
+# @name get_tower_view_image_by_azimuth_mcp
+# Variables for testing
+@reference_lat = 40
+@reference_lon = -120
+@target_azimuth = 60
+@site_id = SITE001
+@construction_phase = postconstruction
+@folder_name = Sites/SITE001/images/postconstruction/Center In
+
+curl http://localhost:7070/runtime/webhooks/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "x-functions-key: xxxx==" \
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "get_tower_view_image_by_azimuth",
+      "arguments": {
+        "reference_lat": {{reference_lat}},
+        "reference_lon": {{reference_lon}},
+        "target_azimuth": {{target_azimuth}},
+        "site_id": "{{site_id}}",
+        "construction_phase": "{{construction_phase}}",
+        "folder_name": "{{folder_name}}"
+      }
+    },
+    "id": 6
+  }'
+
+### Test the analyze_image_with_prompt function
+# @name analyze_image_with_prompt
+curl http://localhost:7070/runtime/webhooks/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "x-functions-key: xxxx==" \
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "analyze_image_with_prompt",
+      "arguments": {
+        "image_path": "Sites\\SITE002\\cd_page_images\\SITE002_construction_doc_page_1.png",
+        "analysis_prompt": "Extract and summarize the key information from this construction document, including site details, tower specifications, and project scope.",
+        "site_id": "SITE002"
+      }
+    },
+    "id": 7
+  }'
+
+### Test the analyze_image_with_prompt function with OCR enabled
+# @name analyze_image_with_prompt_ocr
+curl http://localhost:7070/runtime/webhooks/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "x-functions-key: xxxx==" \
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "analyze_image_with_prompt",
+      "arguments": {
+        "image_path": "Sites\\SITE002\\cd_page_images\\SITE002_construction_doc_page_1.png",
+        "analysis_prompt": "Extract and summarize the key information from this construction document, including site details, tower specifications, and project scope.",
+        "site_id": "SITE002",
+        "ocr_enabled": true
+      }
+    },
+    "id": 8
+  }'
+
+### Test the detect_antennas function
+# @name detect_antennas
+curl http://localhost:7070/runtime/webhooks/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "x-functions-key: xxxx==" \
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "detect_antennas",
+      "arguments": {
+        "image_path": "Sites/SITE002/images/postconstruction/Center In/IMG_001.jpg",
+        "site_id": "SITE002",
+        "azimuth": 45.0,
+        "score_threshold": 0.6
+      }
+    },
+    "id": 9
+  }'
+
+### Test generate_3d_bounding_boxes (using cached detections)
+# @name generate_3d_bounding_boxes_cached
+curl http://localhost:7070/runtime/webhooks/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "generate_3d_bounding_boxes",
+      "arguments": {
+        "image_path": "Sites/SITE002/images/postconstruction/Center In/IMG_001.jpg",
+        "site_id": "SITE002"
+      }
+    },
+    "id": 10
+  }'
+
+### Test generate_3d_bounding_boxes (run detection internally)
+# @name generate_3d_bounding_boxes_with_detection
+curl http://localhost:7070/runtime/webhooks/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "generate_3d_bounding_boxes",
+      "arguments": {
+        "image_path": "Sites/SITE002/images/postconstruction/Center In/IMG_001.jpgg",
+        "site_id": "SITE002",
+        "azimuth": 60.0,
+        "score_threshold": 0.6
+      }
+    },
+    "id": 11
+  }'

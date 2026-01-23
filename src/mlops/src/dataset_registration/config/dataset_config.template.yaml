@@ -1,0 +1,60 @@
+# Dataset Registration Configuration
+# Configuration for registering datasets in Azure ML workspace
+
+workspace:
+  subscription_id: "YOUR_SUBSCRIPTION_ID"
+  resource_group: "YOUR_RESOURCE_GROUP"
+  workspace_name: "YOUR_WORKSPACE_NAME"
+
+datasets:
+  # Antenna construction images dataset
+  - name: "antenna-construction-images-training-mlops"
+    path: "datasets/images/0.0.5"  # Local path or azureml:// path
+    asset_type: "uri_folder"
+    description: "Antenna construction site images for anomaly detection"
+    version: "1"  # Optional - auto-incremented if not specified
+    tags:
+      project: "ads_anomaly_detection"
+      data_type: "images"
+      use_case: "construction_monitoring"
+      status: "raw"
+
+  # Labeled training dataset
+  - name: "antenna-labeled-training"
+    path: "datasets/labeled/train"
+    asset_type: "mltable"
+    description: "Labeled antenna images for training"
+    version: "1"
+    tags:
+      project: "ads_anomaly_detection"
+      data_type: "images"
+      use_case: "training"
+      status: "labeled"
+
+  # Validation dataset
+  - name: "antenna-validation"
+    path: "datasets/labeled/validation"
+    asset_type: "uri_folder"
+    description: "Validation dataset for model evaluation"
+    tags:
+      project: "ads_anomaly_detection"
+      data_type: "images"
+      use_case: "validation"
+
+  # Test dataset
+  - name: "antenna-test"
+    path: "datasets/labeled/test"
+    asset_type: "uri_folder"
+    description: "Test dataset for final model assessment"
+    tags:
+      project: "ads_anomaly_detection"
+      data_type: "images"
+      use_case: "testing"
+
+# Example: Register from existing datastore
+# datasets:
+#   - name: "antenna-images-blob"
+#     datastore_name: "workspaceblobstore"
+#     datastore_path: "antenna_images/raw"
+#     asset_type: "uri_folder"
+#     description: "Images from blob storage"

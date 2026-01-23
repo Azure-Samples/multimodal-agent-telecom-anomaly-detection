@@ -1,0 +1,2 @@
+{"id": "1", "input": {"text": "hello world"}, "expected_output": {"label": "greeting"}}
+{"id": "2", "input": {"text": "foo bar"}, "expected_output": {"label": "greeting"}}

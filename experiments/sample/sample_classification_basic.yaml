@@ -1,0 +1,28 @@
+# Experiment configuration for binary classification with recall evaluation
+python_paths: []
+dataset:
+  name: sample
+  version: 0.0.2
+
+# Evaluators for binary classification metrics
+evaluators:
+  - name: recall
+    module: experimentation_cli.evaluators.basic
+    class: Recall
+    parameters: {}
+  - name: precision
+    module: experimentation_cli.evaluators.basic
+    class: Precision
+    parameters: {}
+  - name: f1_score
+    module: experimentation_cli.evaluators.basic
+    class: F1Score
+    parameters: {}
+
+executable:
+  type: module
+  path: experiments.sample.sample_exec_basic
+  processor: classify_basic
+
+local_mode: true
+output_path: experiment_results

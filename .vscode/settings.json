@@ -1,0 +1,33 @@
+{
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.autoTestDiscoverOnSaveEnabled": true,
+  "python.testing.pytestArgs": [
+    "tests"
+  ],
+  "python.analysis.extraPaths": [
+    "src/agents/src",
+    "src/experimentation_cli/src",
+    "src/mcp_app/src"
+  ],
+  "[python]": {
+    "editor.defaultFormatter": null,
+    "editor.formatOnSave": false,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  "flake8.args": [
+    "--config=.flake8"
+  ],
+  "flake8.enabled": true,
+  "azureFunctions.pythonVenv": ".venv",
+  "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+  ,"terminal.integrated.defaultProfile.windows": "Git Bash"
+  ,"terminal.integrated.profiles.windows": {
+    "Git Bash": {
+      "source": "Git Bash",
+      "icon": "terminal-bash"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start MCP App",
+      "type": "shell",
+      "command": "source .venv/Scripts/activate && func start --python .venv/Scripts/python.exe --script-root src/mcp_app/src --port 7070",
+      "presentation": {"reveal": "always", "panel": "dedicated", "group": "apps"},
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Agent App",
+      "type": "shell",
+      "command": "source .venv/Scripts/activate && func start --python .venv/Scripts/python.exe --script-root src/agent_app/src",
+      "presentation": {"reveal": "always", "panel": "dedicated", "group": "apps"},
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start MCP App (Debug Bash)",
+      "type": "shell",
+      "command": "source .venv/Scripts/activate && export ENABLE_DEBUGPY=1 DEBUGPY_PORT=9092 && func start --python .venv/Scripts/python.exe --script-root src/mcp_app/src --port 7070",
+      "presentation": {"reveal": "always", "panel": "dedicated", "group": "apps"},
+      "isBackground": true,
+      "problemMatcher": "$func-watch"
+    },
+    {
+      "label": "Start Agent App (Debug Bash)",
+      "type": "shell",
+      "command": "source .venv/Scripts/activate && export ENABLE_DEBUGPY=1 DEBUGPY_PORT=9091 && func start --python .venv/Scripts/python.exe --script-root src/agent_app/src",
+      "presentation": {"reveal": "always", "panel": "dedicated", "group": "apps"},
+      "isBackground": true,
+      "problemMatcher": "$func-watch"
+    },
+    {
+      "label": "Start Both Apps (MCP + Agent)",
+      "dependsOn": [
+        "Start MCP App",
+        "Start Agent App"
+      ],
+      "dependsOrder": "parallel",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
