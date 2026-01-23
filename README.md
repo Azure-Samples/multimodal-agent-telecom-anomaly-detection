@@ -25,14 +25,15 @@ The architecture spans three layers:
 
 ![ADS architecture and core components and flows](documentation/design/assets/architecture-new.drawio.png)
 
-## Resources
+## Key documentation
 
-| Resource                                                                    | Description                                               |
-| --------------------------------------------------------------------------- | --------------------------------------------------------- |
-| [System Architecture](./documentation/design/architecture.md)               | Multi-agent design, component interactions, data flow     |
-| [Experimentation Framework](./documentation/design/experimentation-framework-design.md) | CLI-based evaluation pipeline design                      |
-| [API Reference](./documentation/api/README.md)                              | HTTP endpoints and request/response contracts             |
-| [Architecture Decisions](./documentation/adr/README.md)                     | ADRs documenting key technical choices                    |
+| Resource | Description |
+| - | - |
+| [Agent Design](./documentation/design/agent-design/agent-design.md) | Agent roles, workflows, MCP skills, and output contracts |
+| [System Architecture](./documentation/design/architecture.md) | Overall system architecture and Azure infrastructure |
+| [Experimentation Framework](./documentation/design/experimentation-framework-design.md) | CLI-based evaluation pipeline design |
+| [API Reference](./documentation/api/README.md) | HTTP endpoints and request/response contracts |
+| [Architecture Decisions](./documentation/adr/README.md) | ADRs documenting key technical choices |
 
 ## Getting Started
 
