@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for upload-dataset and download-dataset CLI commands."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Service-layer exports for experimentation_cli."""
 
 from .config_service import load_config, save_config

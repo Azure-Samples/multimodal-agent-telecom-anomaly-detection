@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Agent orchestration service for multi-agent workflows.
 
 This module provides the AgentOrchestrationService which dynamically creates

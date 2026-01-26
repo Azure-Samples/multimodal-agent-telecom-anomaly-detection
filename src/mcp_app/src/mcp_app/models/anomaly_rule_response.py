@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Anomaly rule retrieval response model."""
 
 from pydantic import BaseModel, Field, ConfigDict

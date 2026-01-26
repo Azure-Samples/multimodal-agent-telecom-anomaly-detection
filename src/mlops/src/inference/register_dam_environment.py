@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Register Depth Anything Model (DAM) environment in Azure ML.
 
 This script creates and registers the GPU-enabled environment for DAM inference.

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tower view image retrieval service for azimuth-based image queries."""
 
 import logging

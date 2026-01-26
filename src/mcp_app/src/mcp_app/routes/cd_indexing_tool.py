@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """This is a CD page indexing MCP tool by LLM."""
 import json
 import logging

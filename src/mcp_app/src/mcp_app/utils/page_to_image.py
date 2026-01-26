@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Page to Image Conversion Utility.
 
 This module provides functionality to convert individual PDF pages to PNG images

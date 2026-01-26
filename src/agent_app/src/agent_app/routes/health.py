@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Health check endpoint blueprint for Azure Functions.
 
 This module provides a health check endpoint to monitor the function app's health status.

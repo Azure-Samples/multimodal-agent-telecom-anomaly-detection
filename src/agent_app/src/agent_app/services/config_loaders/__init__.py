@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Agent configuration loader implementations.
 
 This package provides an extensible abstraction for loading

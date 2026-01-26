@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Site information model for representing construction and drone image data."""
 
 from pydantic import BaseModel, Field, ConfigDict

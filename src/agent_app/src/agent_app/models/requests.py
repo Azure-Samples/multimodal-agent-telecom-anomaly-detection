@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Request models for agent_app API endpoints."""
 
 from pydantic import BaseModel, Field

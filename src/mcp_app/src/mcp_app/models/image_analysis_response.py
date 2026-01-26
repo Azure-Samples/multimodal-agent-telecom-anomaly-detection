@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Pydantic model for image analysis response."""
 
 from typing import Literal, Optional

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Response models for agent_app API endpoints."""
 
 from typing import Optional, Dict, Any

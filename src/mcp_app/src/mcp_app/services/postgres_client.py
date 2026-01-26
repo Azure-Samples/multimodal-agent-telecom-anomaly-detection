@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Lightweight PostgreSQL client for database operations.
 
 This module provides a simple, focused client for PostgreSQL connectivity

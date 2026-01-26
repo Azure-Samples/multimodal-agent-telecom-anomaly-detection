@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Azure Cosmos DB implementation of the agent configuration loader.
 
 This implementation uses the Azure Cosmos DB SDK to load agent configurations

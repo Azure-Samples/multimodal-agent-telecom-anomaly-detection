@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Deploy Depth Anything Model (DAM) to Azure ML online endpoint.
 
 This script creates and deploys the Depth Anything Model to an Azure ML online endpoint

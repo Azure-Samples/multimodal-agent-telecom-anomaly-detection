@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Constants for agent configuration and workflow management.
 
 This module defines constants used throughout the agent application to avoid

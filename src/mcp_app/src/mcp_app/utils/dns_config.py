@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """DNS and SSL configuration utilities for corporate network compatibility.
 
 This module provides DNS workarounds for local development environments where

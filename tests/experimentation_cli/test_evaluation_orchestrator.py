@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for evaluation orchestrator column mapping & evaluate call.
 
 We monkeypatch the azure.ai.evaluation.evaluate function to capture invocation.

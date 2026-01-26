@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Anomaly detection agent service.
 
 This module provides the AnomalyDetectionService for analyzing anomalies

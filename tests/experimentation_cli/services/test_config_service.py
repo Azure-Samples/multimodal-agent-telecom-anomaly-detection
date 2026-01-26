@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for experimentation_cli.services.config_service."""
 
 from __future__ import annotations

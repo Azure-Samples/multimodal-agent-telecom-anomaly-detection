@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Single image analysis tool for MCP server.
 
 This module provides functionality for single-image visual analysis using Azure OpenAI GPT-5 vision.

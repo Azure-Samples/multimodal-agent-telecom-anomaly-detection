@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """MCP Executor - Execute MCP tool calls via JSON-RPC protocol.
 
 This executor handles the Model Context Protocol (MCP) JSON-RPC format

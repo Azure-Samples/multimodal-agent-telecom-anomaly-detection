@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Custom scoring script for AutoML object detection model online endpoint.
 
 This script handles model loading and inference for AutoML trained object detection models

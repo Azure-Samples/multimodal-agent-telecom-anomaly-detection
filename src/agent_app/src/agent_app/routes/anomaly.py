@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Anomaly detection endpoint blueprint for Azure Functions.
 
 This module provides an anomaly detection endpoint for analyzing anomalies at specific sites.

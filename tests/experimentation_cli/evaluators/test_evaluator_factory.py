@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for evaluator factory dynamic loading and tagging support."""
 
 from __future__ import annotations

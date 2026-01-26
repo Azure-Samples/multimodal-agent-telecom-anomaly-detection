@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """A service that analyze CD pdfs like CD page indexing, image analyzing and so on."""
 
 import base64

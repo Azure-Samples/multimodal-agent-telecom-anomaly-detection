@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Public exports for agent_app.models.
 
 Re-exports agent configuration data models so callers can simply import:

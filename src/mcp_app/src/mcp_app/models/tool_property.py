@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tool property model for defining MCP tool parameters."""
 
 from pydantic import BaseModel, Field, ConfigDict

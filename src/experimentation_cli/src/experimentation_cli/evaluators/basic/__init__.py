@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Basic classification evaluators package.
 
 Exports `Recall`, `Precision`, and `F1Score` evaluators for binary, multi-class,

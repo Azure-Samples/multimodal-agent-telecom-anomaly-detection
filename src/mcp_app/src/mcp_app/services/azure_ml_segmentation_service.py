@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Azure ML SAM Segmentation Service.
 
 This service handles communication with the Azure ML online endpoint for SAM

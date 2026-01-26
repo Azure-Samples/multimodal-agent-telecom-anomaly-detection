@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Register MLTable as a versioned data asset in Azure ML.
 
 This component takes an MLTable and registers it as a data asset

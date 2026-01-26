@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Site information Config model for representing construction and drone image data configuration."""
 
 import json

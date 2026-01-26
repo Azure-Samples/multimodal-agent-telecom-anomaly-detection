@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """FileService is a service class.
 
 It can be used to retrieve a file from a source (Local File Service)

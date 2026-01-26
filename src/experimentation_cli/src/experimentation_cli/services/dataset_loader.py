@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Dataset loading utilities.
 
 Currently provides a single helper for reading a JSONL dataset file into an

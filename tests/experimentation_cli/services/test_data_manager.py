@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Test suite for DataManager class.
 
 Tests all public methods of DataManager using static mock data and mocked Azure clients.

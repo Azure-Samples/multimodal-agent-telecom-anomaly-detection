@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Anomaly Definition Retrieval Tool blueprint for retrieving anomaly rule markdown files."""
 
 import json

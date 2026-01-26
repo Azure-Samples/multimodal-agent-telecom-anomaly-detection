@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Split MLTable into train/test/validation sets.
 
 This component reads an MLTable with JSONL annotations and splits them

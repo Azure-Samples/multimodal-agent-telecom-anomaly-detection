@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tools for anomaly detection and analysis.
 
 This module provides tools that agents can use to retrieve anomaly information.

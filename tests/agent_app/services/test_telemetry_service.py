@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for TelemetryService.
 
 This module tests the telemetry service including Application Insights integration,

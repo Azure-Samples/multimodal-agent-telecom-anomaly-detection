@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Register the best AutoML model to MLflow Model Registry.
 
 Reads the AutoML output model, registers it to the Model Registry,

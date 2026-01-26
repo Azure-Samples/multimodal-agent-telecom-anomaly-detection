@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for agent configuration loader implementations."""
 
 from __future__ import annotations

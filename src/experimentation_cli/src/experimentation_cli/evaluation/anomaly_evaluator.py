@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Evaluator for antenna anomaly detection agent results.
 
 This module evaluates agent outputs that contain free-text narratives with embedded

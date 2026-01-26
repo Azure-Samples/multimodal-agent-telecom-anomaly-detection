@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """DataModels for DataManager."""
 
 from datetime import datetime

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Create the PostGIS schema for site images.
 
 This script creates the database schema by reading and executing schema.sql.

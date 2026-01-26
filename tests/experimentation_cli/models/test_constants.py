@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Constants module tests (relocated)."""
 
 from __future__ import annotations

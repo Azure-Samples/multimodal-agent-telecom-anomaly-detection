@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Full training pipeline following Azure MLOps Manufacturing pattern.
 
 This pipeline:

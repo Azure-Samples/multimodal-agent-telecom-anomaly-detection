@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Ingest image GPS metadata into PostGIS database.
 
 This script extracts GPS coordinates from image EXIF data and stores them in a

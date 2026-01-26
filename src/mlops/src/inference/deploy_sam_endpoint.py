@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 r"""Deploy Segment Anything Model (SAM) from Azure ML Model Catalog to online endpoint.
 
 This script deploys SAM models (base, large, huge) from the Azure ML model catalog

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """A service class responsible for performing image analysis using Azure OpenAI GPT-5 vision."""
 
 import base64

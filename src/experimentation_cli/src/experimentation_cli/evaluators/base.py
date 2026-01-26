@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Shim module re-exporting Azure's EvaluatorBase.
 
 Projects should depend on the official Azure implementation for evaluation logic.

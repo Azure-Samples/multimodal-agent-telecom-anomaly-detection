@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """CLI command tests (reorganized under cli/)."""
 
 from __future__ import annotations

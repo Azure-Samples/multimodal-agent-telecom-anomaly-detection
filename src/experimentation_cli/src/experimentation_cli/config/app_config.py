@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Application configuration management with environment variable support.
 
 This module provides a lazy singleton for loading application settings from

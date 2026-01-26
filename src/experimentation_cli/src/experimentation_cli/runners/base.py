@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Abstract runner base class with shared persistence utilities."""
 
 from __future__ import annotations

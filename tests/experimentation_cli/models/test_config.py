@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for experimentation_cli.models.config Pydantic models."""
 
 from __future__ import annotations

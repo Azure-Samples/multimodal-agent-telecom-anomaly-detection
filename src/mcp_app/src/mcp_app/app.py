@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Azure Function App for MCP (Model Context Protocol) server.
 
 This module serves as the main entry point for the MCP Function App.

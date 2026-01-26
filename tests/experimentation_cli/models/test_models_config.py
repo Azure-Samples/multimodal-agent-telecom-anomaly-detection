@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Config model tests (reorganized)."""
 
 from __future__ import annotations

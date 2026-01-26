@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Core evaluation data model structures.
 
 implements the dataset / row / interaction schemas described in the

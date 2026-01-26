@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Logging configuration for structured JSON logging.
 
 This module provides structured JSON logging configuration with correlation

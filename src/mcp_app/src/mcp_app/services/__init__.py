@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Module exports for services used in the application."""
 
 from .anomaly_retrieval_service import AnomalyRetrievalService

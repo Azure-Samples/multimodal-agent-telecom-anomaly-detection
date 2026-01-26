@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Data models for Construction Design (CD) tool.
 
 This module contains Pydantic models for CD indexing tool,

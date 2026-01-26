@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Models package for MCP Function App data structures."""
 
 from .anomaly_rule_response import AnomalyRuleResponse

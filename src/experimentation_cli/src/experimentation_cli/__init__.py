@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Experimentation CLI package public API surface.
 
 Convenience re-exports for commonly used models and services to allow:

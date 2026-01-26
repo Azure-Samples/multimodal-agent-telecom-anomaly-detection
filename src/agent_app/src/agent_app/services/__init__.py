@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Service layer exports for `agent_app`.
 
 Currently includes configuration loader abstractions and factories. As
