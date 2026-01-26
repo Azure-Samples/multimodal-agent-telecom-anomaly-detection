@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Camera EXIF metadata extraction utilities.
 
 Extracts camera parameters from image EXIF data for accurate physical

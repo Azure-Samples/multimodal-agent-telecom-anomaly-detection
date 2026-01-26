@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Azure ML endpoint authentication utilities.
 
 This module provides reusable authentication utilities for calling Azure ML

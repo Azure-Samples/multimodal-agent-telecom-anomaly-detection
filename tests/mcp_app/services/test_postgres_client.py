@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Unit tests for PostgreSQL client.
 
 These tests mock psycopg2 to avoid requiring an actual PostgreSQL database

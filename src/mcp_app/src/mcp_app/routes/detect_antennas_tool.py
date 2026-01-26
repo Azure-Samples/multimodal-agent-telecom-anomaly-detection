@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Antenna Detection Tool blueprint (lightweight detection only)."""
 
 import json

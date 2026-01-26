@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Azure (cloud) runner stub.
 
 Future implementation will submit / orchestrate an Azure AML job. For now this

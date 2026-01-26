@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Base abstractions and exceptions for agent configuration loaders."""
 
 from __future__ import annotations

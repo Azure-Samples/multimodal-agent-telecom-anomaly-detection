@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Azure credential management for application services.
 
 Provides Azure authentication credentials for service requests. Credentials are

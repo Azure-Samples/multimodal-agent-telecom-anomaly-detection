@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Async executor test ensuring LocalRunner awaits coroutine results."""
 
 from __future__ import annotations

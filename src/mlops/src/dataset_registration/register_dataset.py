@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Dataset registration utility for Azure Machine Learning workspaces.
 
 The script supports two primary workflows:

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Evaluation orchestrator integrating local datasets with Azure AI Evaluation.
 
 This module provides a high-level `run_evaluation` function that:

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tower view image models for azimuth-based image retrieval."""
 
 from pydantic import BaseModel, Field, ConfigDict, field_validator

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for get_tower_view_image_by_azimuth tool."""
 
 import json

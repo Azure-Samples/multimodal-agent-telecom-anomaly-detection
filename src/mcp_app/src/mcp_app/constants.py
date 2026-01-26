@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Centralized constants for the MCP tool.
 
 This module consolidates common constant values to avoid scattering

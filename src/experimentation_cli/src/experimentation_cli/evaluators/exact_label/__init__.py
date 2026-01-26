@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Exact label match evaluator package.
 
 Exports `ExactLabelMatch` implemented in `_exact_label.py`.

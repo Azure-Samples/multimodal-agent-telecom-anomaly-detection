@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Base executor abstraction for running the system-under-test.
 
 Executors are responsible for taking an input payload (row.data_input) and

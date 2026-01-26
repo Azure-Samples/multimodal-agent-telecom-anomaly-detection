@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Deploy antenna detection model to Azure ML online endpoint.
 
 This script creates and deploys the antenna detection model to an Azure ML online endpoint

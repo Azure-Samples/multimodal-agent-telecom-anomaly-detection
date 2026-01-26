@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Service utilities for loading and saving evaluation configuration YAML.
 
 This module provides thin wrappers around the Pydantic models defined in

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for environment-driven loader creation and caching."""
 
 from __future__ import annotations

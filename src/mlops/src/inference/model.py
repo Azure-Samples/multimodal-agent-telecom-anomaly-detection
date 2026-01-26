@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Flexible depth estimation model based on DepthAnythingV2.
 
 This module provides a modified version of DepthAnythingV2 that accepts

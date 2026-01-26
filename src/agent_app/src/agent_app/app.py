@@ -1,4 +1,7 @@
-﻿"""Azure Function App - Main entry point setup with blueprint registration."""
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
+"""Azure Function App - Main entry point setup with blueprint registration."""
 
 import logging
 import os

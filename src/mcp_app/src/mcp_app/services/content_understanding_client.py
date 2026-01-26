@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Azure AI Content Understanding Client for Document Analysis.
 
 This module provides a simplified client for analyzing images using Azure AI

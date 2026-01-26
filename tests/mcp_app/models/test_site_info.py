@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 import unittest
 from mcp_app.models import SiteInfo, DroneImageFolders, DroneImageSet, ImageCategory
 

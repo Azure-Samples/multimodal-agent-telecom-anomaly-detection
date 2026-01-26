@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Factory for agent configuration loaders."""
 
 from __future__ import annotations

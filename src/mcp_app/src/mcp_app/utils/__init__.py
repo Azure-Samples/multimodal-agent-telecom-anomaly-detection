@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Utility server exports on MCP tools."""
 
 from .page_to_image import convert_pdf_page_to_image

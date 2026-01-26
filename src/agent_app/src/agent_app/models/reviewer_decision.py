@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Reviewer agent structured output models.
 
 This module defines the structured output format for the reviewer agent's

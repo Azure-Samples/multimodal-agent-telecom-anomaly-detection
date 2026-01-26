@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Configuration data models for the experimentation CLI.
 
 These Pydantic models represent the YAML schema described in the

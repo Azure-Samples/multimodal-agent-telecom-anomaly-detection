@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """HTTP endpoint executor implementation.
 
 Calls an HTTP/HTTPS endpoint (like the agent app) with the input data and

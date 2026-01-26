@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 import unittest
 import json
 from mcp_app.models.site_info_config import (

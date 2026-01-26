@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Runner factory for selecting execution backend.
 
 Selection logic is intentionally minimal:

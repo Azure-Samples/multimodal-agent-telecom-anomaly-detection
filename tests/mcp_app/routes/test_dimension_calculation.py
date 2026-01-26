@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Unit tests for physical dimension calculation in bbox_3d_tool.py."""
 
 import numpy as np

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """LLM Request Manager for Azure OpenAI interactions.
 
 This module provides a centralized interface for making requests to Azure OpenAI

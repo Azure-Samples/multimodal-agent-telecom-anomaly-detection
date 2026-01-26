@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Test the Depth Anything Model (DAM) endpoint.
 
 This script tests the DAM endpoint by sending images for depth estimation

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Executor factory for creating execution strategy instances."""
 
 from __future__ import annotations

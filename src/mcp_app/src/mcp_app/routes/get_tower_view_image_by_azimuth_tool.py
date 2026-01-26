@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Get Tower View by Azimuth Tool blueprint for retrieving tower images by azimuth angle."""
 
 import json

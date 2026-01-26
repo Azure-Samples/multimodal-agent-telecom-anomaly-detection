@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """A service class responsible for retrieving anomaly rule information."""
 
 import logging

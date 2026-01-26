@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Setuptools configuration for experimentation_cli component.
 
 Reads component requirements from its requirements.txt and exposes a console

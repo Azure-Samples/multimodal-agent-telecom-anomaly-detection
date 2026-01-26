@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tools package for agent application.
 
 This package contains tool modules that provide specific capabilities

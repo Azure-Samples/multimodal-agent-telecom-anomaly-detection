@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for CD indexing MCP tool.
 
 This module contains unit tests for the get_construction_design_pdf_drawing_index

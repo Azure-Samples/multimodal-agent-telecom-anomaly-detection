@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Routes package for organizing MCP tool blueprints."""
 
 from .analyze_image_with_prompt_tool import bp as analyze_image_with_prompt_bp

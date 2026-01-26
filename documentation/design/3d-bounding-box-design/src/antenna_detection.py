@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """
 OWLv2 (Open-World Localization Vision 2) - Zero-Shot Object Detection
 

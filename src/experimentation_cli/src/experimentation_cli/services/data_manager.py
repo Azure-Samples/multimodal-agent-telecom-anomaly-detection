@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Data management abstraction.
 
 This module centralizes dataset and result persistence for local workflows

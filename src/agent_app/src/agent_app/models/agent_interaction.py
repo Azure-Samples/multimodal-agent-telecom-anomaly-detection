@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Agent interaction data models for capturing execution traces.
 
 These models define the structure for capturing agent execution details including

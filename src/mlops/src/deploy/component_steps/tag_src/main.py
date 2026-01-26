@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tag the best performing model in MLflow Model Registry.
 
 Compares new model with existing best model based on mean_average_precision

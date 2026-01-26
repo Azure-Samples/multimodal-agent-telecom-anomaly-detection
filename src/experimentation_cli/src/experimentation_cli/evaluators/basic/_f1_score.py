@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Implementation of the F1-score evaluator.
 
 Separated from the package __init__ so that additional helpers or variants

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Workflow execution tracer for capturing agent communication and tool calls.
 
 This module provides the WorkflowTracer class which extracts execution traces

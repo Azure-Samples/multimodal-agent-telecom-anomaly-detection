@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Module entrypoint for `python -m experimentation_cli`.
 
 Delegates to the CLI group's main function defined in `cli.py`.

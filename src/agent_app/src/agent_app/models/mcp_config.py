@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """MCP (Model Context Protocol) configuration models.
 
 This module defines configuration for connecting to and using MCP servers

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """
 Shared configuration for antenna detection and oriented bounding box detection.
 This ensures consistent colors and settings across both detection methods.

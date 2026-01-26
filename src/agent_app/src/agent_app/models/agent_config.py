@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Agent configuration data models.
 
 Defines the schema for authoring agent configuration JSON documents that

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Pydantic configuration models for the experimentation CLI."""
 
 from .config import (

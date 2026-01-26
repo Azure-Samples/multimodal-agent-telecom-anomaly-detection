@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Azure Function App - Main entry point with optional debug attach.
 
 Supports conditional debugpy activation via ENABLE_DEBUGPY=1 environment var.

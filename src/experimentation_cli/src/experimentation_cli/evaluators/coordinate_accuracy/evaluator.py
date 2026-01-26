@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Coordinate accuracy evaluator for the experimentation CLI.
 
 This evaluator measures the accuracy of extracted coordinates by comparing them

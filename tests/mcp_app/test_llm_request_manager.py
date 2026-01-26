@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for LLMRequestManager class.
 
 This module contains unit tests for the LLMRequestManager class,

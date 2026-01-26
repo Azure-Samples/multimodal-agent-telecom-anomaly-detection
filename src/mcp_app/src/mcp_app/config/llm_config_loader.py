@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """LLM Configuration Loader.
 
 This module loads model-specific parameters from YAML configuration files

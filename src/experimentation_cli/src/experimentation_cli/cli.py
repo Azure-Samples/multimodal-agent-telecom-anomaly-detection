@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Click-based experimentation CLI.
 
 This module provides the command-line interface for running experiments,

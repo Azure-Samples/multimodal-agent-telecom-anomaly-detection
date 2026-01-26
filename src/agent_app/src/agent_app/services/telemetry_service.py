@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Telemetry service for Application Insights integration.
 
 This module provides centralized telemetry tracking for agent operations,

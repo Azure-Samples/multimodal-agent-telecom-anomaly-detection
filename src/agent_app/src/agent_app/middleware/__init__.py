@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Middleware for correlation tracking in Azure Functions.
 
 This module provides correlation ID generation and context management

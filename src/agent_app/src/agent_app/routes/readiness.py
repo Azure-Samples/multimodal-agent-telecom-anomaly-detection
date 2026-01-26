@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Readiness endpoint - Simple check with no dependencies."""
 
 import azure.functions as func

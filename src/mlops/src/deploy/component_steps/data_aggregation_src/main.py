@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Data aggregation component - combines images with MLTable annotations.
 
 This component aggregates:

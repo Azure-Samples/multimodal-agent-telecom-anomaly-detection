@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Unit Tests for PDF to Image Converter Utility.
 
 Run tests with:

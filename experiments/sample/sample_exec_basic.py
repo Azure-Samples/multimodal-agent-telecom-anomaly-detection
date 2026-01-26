@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Sample execution module for binary classification with recall evaluation.
 
 Provides a simple binary classifier that uses a threshold to predict 0 or 1.

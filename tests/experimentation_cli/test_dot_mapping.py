@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for dot-notation data_mapping in evaluator factory."""
 from experimentation_cli.evaluators.factory import load_evaluators
 from experimentation_cli.models import EvaluatorConfig

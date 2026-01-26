@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Sample execution module for the sample classification experiment.
 
 Provides a trivial `classify` function that maps input text to a label.

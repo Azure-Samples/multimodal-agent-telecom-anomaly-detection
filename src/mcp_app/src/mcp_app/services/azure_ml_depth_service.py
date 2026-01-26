@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Azure ML DAM Depth Estimation Service.
 
 This service handles communication with the Azure ML online endpoint for DAM

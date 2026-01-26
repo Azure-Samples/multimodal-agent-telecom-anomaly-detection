@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for CDAnalyzeService class.
 
 This module contains unit tests for the CDAnalyzeService class,

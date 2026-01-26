@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """FileService cloned for agent_app.
 
 Provides local and Azure Blob Storage implementations to read/write files

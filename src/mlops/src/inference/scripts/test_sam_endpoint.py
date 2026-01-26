@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Test the SAM endpoint with aml_token authentication."""
 
 import argparse

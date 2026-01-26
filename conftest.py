@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Pytest configuration to add component source directories to sys.path.
 
 This avoids needing an editable install during early scaffolding.

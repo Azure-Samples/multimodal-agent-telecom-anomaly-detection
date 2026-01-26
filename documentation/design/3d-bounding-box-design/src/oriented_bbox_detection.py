@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """
 Parallelogram Detection for Antennas
 Uses existing OWLv2 detection + Florence-2 segmentation to find parallelograms

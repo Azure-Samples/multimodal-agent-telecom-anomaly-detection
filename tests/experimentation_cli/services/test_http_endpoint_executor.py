@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """HTTP endpoint executor tests."""
 
 from __future__ import annotations

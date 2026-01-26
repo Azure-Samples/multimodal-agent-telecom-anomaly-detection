@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Scoring script for Depth Anything Model (DAM) inference with GPU support.
 
 This script handles initialization and inference for the Depth Anything V2 Model

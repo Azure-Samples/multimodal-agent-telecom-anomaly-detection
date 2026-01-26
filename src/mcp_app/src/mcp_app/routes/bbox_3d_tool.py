@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """3D Bounding Box Generation Tool blueprint."""
 
 import json

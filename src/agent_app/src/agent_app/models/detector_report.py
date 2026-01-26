@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Detector agent structured output models.
 
 This module defines the structured output format for the detector agent's

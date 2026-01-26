@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Module-based executor implementation.
 
 Loads a Python module (or attribute path) from `ExecutableConfig.path` and

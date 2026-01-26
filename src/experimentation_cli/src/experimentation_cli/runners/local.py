@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Local evaluation runner implementation (stub)."""
 
 from __future__ import annotations
