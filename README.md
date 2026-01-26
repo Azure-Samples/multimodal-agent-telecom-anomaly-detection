@@ -342,3 +342,25 @@ task test:verbose
 - Use `task lint:markdown` to enforce doc style (see `.pymarkdown.json`).
 - Use `task docs:fix` before large documentation commits to auto-correct spacing/formatting.
 - Run `python -m pip freeze > requirements-freeze.txt` to capture exact versions.
+
+## Project governance
+
+### Code of Conduct
+
+This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). For more information see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or contact [opencode@microsoft.com](opencode@microsoft.com) with any additional questions or comments.
+
+### Contributing
+
+For details on contributing guidelines, see [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+### Security
+
+Microsoft takes the security of our software products and services seriously, which includes all source code repositories in our GitHub organizations.
+
+Please do not report security vulnerabilities through public GitHub issues.
+
+For security reporting information, locations, contact information, and policies, please review the latest guidance for Microsoft repositories at [https://aka.ms/SECURITY.md](https://aka.ms/SECURITY.md).
+
+### Trademarks
+
+This project may contain trademarks or logos for projects, products, or services. Authorized use of Microsoft trademarks or logos is subject to and must follow Microsoft’s [Trademark & Brand Guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks). Use of Microsoft trademarks or logos in modified versions of this project must not cause confusion or imply Microsoft sponsorship. Any use of third-party trademarks or logos are subject to those third-party’s policies.
